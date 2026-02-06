@@ -1,0 +1,1374 @@
+<div id="sermon-scribe-widget" data-theme="brown">
+    <style>
+        /* Scoped Styles for the Widget */
+        #sermon-scribe-widget {
+            /* FORCE FULL SCREEN / REMOVE MARGINS */
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            width: 100vw;
+            height: 100vh;
+            border: none;
+            
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            font-family: 'Segoe UI', sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+            box-sizing: border-box;
+
+            /* --- THEME VARIABLES (Scoped) --- */
+            --bg-texture: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.05) 0%, rgba(0,0,0,0.6) 100%),
+                          repeating-linear-gradient(45deg, rgba(0,0,0,0.02) 0px, transparent 2px, transparent 4px);
+            --bg-color: #2a1b0e;
+            
+            --toolbar-bg: linear-gradient(to bottom, #4a2c2c, #2a1515);
+            --toolbar-border: #1a0b0b;
+            --tool-btn-bg: linear-gradient(to bottom, #5e3b3b, #3e2222);
+            --tool-btn-hover: linear-gradient(to bottom, #6e4b4b, #4e3232);
+            --tool-btn-active: #2a1515;
+            --text-label: #b09060;
+            
+            --sidebar-bg: #22150a;
+            --sidebar-border: #3e2222;
+            --sidebar-text: #b09060;          
+            --sidebar-text-hover: #ffffff;    
+            
+            --accent-color: #d4af37;          
+            --sidebar-text-active: #2a1b0e;   
+            
+            --pinned-bg: rgba(212, 175, 55, 0.15); 
+            --pinned-border: #d4af37;
+            --pinned-text: #f0d080;            
+            
+            --scroll-track: #2a1b0e;
+            --scroll-thumb: #5e3b3b;
+            --editor-bg: #ffffff; 
+            --editor-text: #1a1a1a;
+            --page-line-color: #ccc; 
+            --item-hover: #3e2222;
+            --search-bg: rgba(0,0,0,0.3);
+            --pin-icon-color: #e74c3c;
+
+            --page-height-px: 1056px; 
+            --margin-size: 96px; 
+
+            /* Apply Background */
+            background-color: var(--bg-color);
+            background-image: var(--bg-texture);
+            z-index: 9999; /* Ensure it sits on top if used as overlay */
+        }
+
+        /* Gray Theme */
+        #sermon-scribe-widget[data-theme="gray"] {
+            --bg-color: #2c3e50;
+            --toolbar-bg: linear-gradient(to bottom, #34495e, #2c3e50);
+            --toolbar-border: #1a252f;
+            --tool-btn-bg: linear-gradient(to bottom, #7f8c8d, #586975);
+            --tool-btn-hover: linear-gradient(to bottom, #95a5a6, #7f8c8d);
+            --tool-btn-active: #2c3e50;
+            --text-label: #ecf0f1;
+            
+            --sidebar-bg: #22303d;
+            --sidebar-border: #34495e;
+            --sidebar-text: #bdc3c7;
+            --sidebar-text-hover: #ffffff;
+            --accent-color: #ecf0f1;          
+            --sidebar-text-active: #2c3e50;   
+            
+            --pinned-bg: rgba(236, 240, 241, 0.1);
+            --pinned-border: #bdc3c7;
+            --pinned-text: #ffffff;
+            
+            --scroll-track: #2c3e50;
+            --scroll-thumb: #7f8c8d;
+            --editor-bg: #ffffff;
+            --editor-text: #2c3e50;
+            --page-line-color: #bdc3c7;
+            --item-hover: #34495e;
+            --pin-icon-color: #e74c3c;
+        }
+
+        /* Dark Theme */
+        #sermon-scribe-widget[data-theme="dark"] {
+            --bg-color: #000000;
+            --toolbar-bg: #111;
+            --toolbar-border: #333;
+            --tool-btn-bg: #222;
+            --tool-btn-hover: #444;
+            --tool-btn-active: #000;
+            --text-label: #888;
+            
+            --sidebar-bg: #0a0a0a;
+            --sidebar-border: #222;
+            --sidebar-text: #888;
+            --sidebar-text-hover: #fff;
+            --accent-color: #ffffff;          
+            --sidebar-text-active: #000000;   
+            
+            --pinned-bg: #1a1a1a;
+            --pinned-border: #666;
+            --pinned-text: #ddd;
+
+            --scroll-track: #000;
+            --scroll-thumb: #333;
+            --editor-bg: #1a1a1a;
+            --editor-text: #e0e0e0;
+            --page-line-color: #444;
+            --item-hover: #222;
+            --pin-icon-color: #e74c3c;
+        }
+
+        /* Green Theme */
+        #sermon-scribe-widget[data-theme="green"] {
+            --bg-color: #2c4034;
+            --toolbar-bg: linear-gradient(to bottom, #436650, #1e3326);
+            --toolbar-border: #14241b;
+            --tool-btn-bg: linear-gradient(to bottom, #577d66, #365241);
+            --tool-btn-hover: linear-gradient(to bottom, #69967a, #456652);
+            --tool-btn-active: #1e3326;
+            --text-label: #a3c9b0;
+            
+            --sidebar-bg: #1a261f;
+            --sidebar-border: #365241;
+            --sidebar-text: #8caea0;
+            --sidebar-text-hover: #ffffff;
+            --accent-color: #86efac;          
+            --sidebar-text-active: #0f291e;   
+            
+            --pinned-bg: rgba(134, 239, 172, 0.1);
+            --pinned-border: #86efac;
+            --pinned-text: #bbf7d0;
+
+            --scroll-track: #2c4034;
+            --scroll-thumb: #577d66;
+            --editor-bg: #ffffff; 
+            --editor-text: #112211;
+            --page-line-color: #8caea0;
+            --item-hover: #365241;
+            --pin-icon-color: #ef4444;
+        }
+
+        /* Fullscreen Override */
+        #sermon-scribe-widget:fullscreen {
+            width: 100vw;
+            height: 100vh;
+            border: none;
+        }
+
+        /* Reset for internal elements to avoid host conflicts */
+        #sermon-scribe-widget * {
+            box-sizing: border-box;
+        }
+
+        /* --- TOOLBAR --- */
+        #sermon-scribe-widget #toolbar {
+            height: 75px;
+            background: var(--toolbar-bg);
+            border-bottom: 3px solid var(--toolbar-border);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            z-index: 100;
+            position: relative;
+            flex-shrink: 0;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        #sermon-scribe-widget #toolbar-left { display: flex; gap: 15px; align-items: center; }
+
+        #sermon-scribe-widget .tool-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            padding-right: 15px;
+            border-right: 1px solid rgba(255,255,255,0.1);
+            align-items: center;
+        }
+        #sermon-scribe-widget .tool-group:last-child { border-right: none; }
+
+        #sermon-scribe-widget .tool-label {
+            color: var(--text-label);
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+            user-select: none;
+            opacity: 0.8;
+            margin: 0;
+        }
+
+        #sermon-scribe-widget .tool-row { display: flex; gap: 4px; }
+
+        #sermon-scribe-widget .tool-btn {
+            background: var(--tool-btn-bg);
+            border: 1px solid var(--toolbar-border);
+            color: #e0e0e0;
+            border-radius: 4px;
+            width: 38px;
+            height: 38px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-family: serif;
+            box-shadow: 0 2px 2px rgba(0,0,0,0.2);
+            transition: all 0.1s;
+            position: relative;
+            padding: 0;
+            margin: 0;
+        }
+        #sermon-scribe-widget .tool-btn:hover { background: var(--tool-btn-hover); color: #fff; }
+        #sermon-scribe-widget .tool-btn:active { transform: translateY(1px); }
+
+        #sermon-scribe-widget .tool-btn.active {
+            background: var(--tool-btn-active);
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.5);
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+        #sermon-scribe-widget .tool-btn.active::after {
+            content: '✓';
+            position: absolute;
+            top: 1px; right: 1px;
+            font-size: 8px;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+
+        #sermon-scribe-widget .icon-bold { font-weight: 900; }
+        #sermon-scribe-widget .icon-italic { font-style: italic; font-weight: 900; font-family: serif;}
+        #sermon-scribe-widget .icon-svg { width: 18px; height: 18px; fill: currentColor; }
+
+        #sermon-scribe-widget .swatch-container { display: flex; gap: 6px; }
+        #sermon-scribe-widget .theme-swatch {
+            width: 22px; height: 22px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid rgba(255,255,255,0.2);
+            transition: transform 0.2s;
+            position: relative;
+        }
+        #sermon-scribe-widget .theme-swatch:hover { transform: scale(1.1); }
+        #sermon-scribe-widget .theme-swatch.active { 
+            border-color: var(--accent-color); 
+            transform: scale(1.1); 
+            box-shadow: 0 0 8px var(--accent-color); 
+        }
+        #sermon-scribe-widget .theme-swatch.active::after {
+            content: '✓';
+            position: absolute;
+            inset: 0;
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 14px; font-weight: bold;
+            text-shadow: 0 1px 2px black;
+        }
+
+        #sermon-scribe-widget .highlight-palette { display: flex; gap: 6px; background: rgba(0,0,0,0.2); padding: 5px; border-radius: 6px; }
+        
+        #sermon-scribe-widget .hl-swatch {
+            width: 30px; height: 30px;
+            border-radius: 3px;
+            cursor: pointer;
+            border: 1px solid rgba(0,0,0,0.2);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px; font-weight: bold;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+            color: black; /* default */
+        }
+        #sermon-scribe-widget .hl-swatch:hover { transform: scale(1.1); z-index: 10; border-color: white; }
+        #sermon-scribe-widget .hl-swatch.active {
+            border: 2px solid white;
+            transform: scale(1.1);
+            box-shadow: 0 0 8px rgba(0,0,0,0.5);
+            z-index: 5;
+        }
+        #sermon-scribe-widget .hl-swatch.active::after {
+            content: '✓';
+            font-size: 18px;
+            font-weight: 900;
+            color: inherit;
+            text-shadow: 0 0 2px rgba(0,0,0,0.5);
+        }
+
+        #sermon-scribe-widget .hl-none {
+            background: #fff;
+            position: relative;
+            border: 1px solid #999;
+        }
+        #sermon-scribe-widget .hl-none::before {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            width: 70%; height: 2px;
+            background: red;
+            transform: translate(-50%, -50%) rotate(45deg);
+        }
+
+        /* --- LAYOUT --- */
+        #sermon-scribe-widget #main-container {
+            display: flex;
+            flex-grow: 1;
+            overflow: hidden;
+            position: relative;
+        }
+
+        #sermon-scribe-widget #workspace {
+            flex-grow: 1;
+            overflow-y: auto;
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px 100px 20px; 
+            scrollbar-width: thin;
+            scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+            overflow-anchor: none;
+        }
+
+        #sermon-scribe-widget #sidebar {
+            width: 280px;
+            background: var(--sidebar-bg);
+            border-left: 3px solid var(--toolbar-border);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease;
+            position: absolute;
+            right: 0; top: 0; bottom: 0;
+            z-index: 90;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.5);
+        }
+
+        #sermon-scribe-widget #sidebar.collapsed { transform: translateX(100%); }
+
+        #sermon-scribe-widget .sidebar-header {
+            padding: 15px;
+            background: rgba(0,0,0,0.2);
+            color: var(--text-label);
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.8rem;
+            border-bottom: 1px solid var(--toolbar-border);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        #sermon-scribe-widget .sidebar-title-row { display: flex; justify-content: space-between; align-items: center; }
+
+        #sermon-scribe-widget .search-container { width: 100%; position: relative; }
+        #sermon-scribe-widget .search-input {
+            width: 100%;
+            background: var(--search-bg);
+            border: 1px solid var(--sidebar-border);
+            padding: 8px 10px;
+            border-radius: 4px;
+            color: white;
+            font-family: inherit;
+            box-sizing: border-box;
+            outline: none;
+        }
+        #sermon-scribe-widget .search-input:focus { border-color: var(--accent-color); }
+
+        #sermon-scribe-widget #doc-list {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 10px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+        }
+
+        #sermon-scribe-widget .doc-item {
+            padding: 12px;
+            margin-bottom: 8px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 4px;
+            cursor: pointer;
+            color: var(--sidebar-text);
+            font-size: 0.9rem;
+            border: 1px solid transparent;
+            transition: background 0.2s, transform 0.2s, color 0.2s;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #sermon-scribe-widget .doc-item[draggable="true"] { cursor: grab; }
+        #sermon-scribe-widget .doc-item.dragging { opacity: 0.5; background: var(--item-hover); border: 1px dashed var(--accent-color); }
+        #sermon-scribe-widget .doc-item.drag-over { border-top: 2px solid var(--accent-color); transform: translateY(2px); }
+
+        #sermon-scribe-widget .doc-item:hover { 
+            background: var(--item-hover); 
+            color: var(--sidebar-text-hover); 
+            border-color: var(--accent-color); 
+        }
+
+        #sermon-scribe-widget .doc-item.active { 
+            background: var(--accent-color); 
+            color: var(--sidebar-text-active); 
+            font-weight: bold; 
+        }
+        
+        #sermon-scribe-widget .doc-header { display: flex; justify-content: space-between; align-items: flex-start; width: 100%; }
+        #sermon-scribe-widget .doc-title { font-weight: 600; padding-right: 25px; word-break: break-word; }
+        #sermon-scribe-widget .doc-date { display: block; font-size: 0.7rem; opacity: 0.6; margin-top: 6px; }
+
+        #sermon-scribe-widget .doc-actions {
+            position: absolute; right: 5px; top: 5px;
+            display: flex; gap: 4px; opacity: 0;
+            transition: opacity 0.2s;
+        }
+        #sermon-scribe-widget .doc-item:hover .doc-actions { opacity: 1; }
+
+        #sermon-scribe-widget .action-btn {
+            background: var(--bg-color); 
+            color: var(--sidebar-text);
+            border: 1px solid var(--sidebar-border);
+            border-radius: 3px;
+            width: 24px; height: 24px; cursor: pointer; font-size: 0.8rem;
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.2s;
+        }
+        
+        #sermon-scribe-widget .doc-item:hover .action-btn { box-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+        #sermon-scribe-widget .action-btn:hover { background: var(--accent-color) !important; color: var(--bg-color) !important; border-color: var(--accent-color); }
+        #sermon-scribe-widget .btn-delete:hover { background: #ef4444 !important; color: white !important; border-color: #ef4444; }
+        
+        #sermon-scribe-widget .btn-pin.pinned { color: var(--pin-icon-color); opacity: 1 !important; border-color: var(--pin-icon-color); }
+        #sermon-scribe-widget .btn-pin.pinned svg { fill: currentColor; }
+        #sermon-scribe-widget .doc-item:hover .btn-pin { opacity: 1; }
+
+        #sermon-scribe-widget .doc-item.is-pinned {
+            border-left: 3px solid var(--pinned-border);
+            background: var(--pinned-bg);
+            color: var(--pinned-text);
+        }
+        #sermon-scribe-widget .doc-item.is-pinned.active {
+            background: var(--accent-color);
+            color: var(--sidebar-text-active);
+        }
+
+        /* --- THE PAPER (Rounded Corners + Shadow) --- */
+        #sermon-scribe-widget #editor {
+            background-color: var(--editor-bg); 
+            color: var(--editor-text);
+            width: 8.5in; 
+            min-height: var(--page-height-px); 
+            height: auto;
+            padding: var(--margin-size); 
+            box-sizing: border-box; 
+            
+            /* ADDED ROUND CORNERS AND ENHANCED SHADOW */
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2), 0 10px 30px rgba(0,0,0,0.4);
+            
+            outline: none;
+            
+            background-image: linear-gradient(
+                to bottom,
+                transparent calc(var(--page-height-px) - 1px),
+                var(--page-line-color) calc(var(--page-height-px) - 1px)
+            );
+            
+            background-size: 100% var(--page-height-px); 
+            background-repeat: repeat-y;
+            background-attachment: local; 
+            
+            font-family: "Bookman Old Style", "URW Bookman L", "Palatino Linotype", serif;
+            font-size: 12pt; 
+            line-height: 1.25; 
+            transition: color 0.4s ease;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+            
+            display: block;
+            overflow-y: hidden;
+            border: none; 
+        }
+        
+        #sermon-scribe-widget .page-spacer {
+            display: block;
+            height: calc(var(--margin-size) * 2);
+            width: 100%;
+            pointer-events: none;
+            user-select: none;
+            background: transparent;
+        }
+
+        #sermon-scribe-widget #editor p, 
+        #sermon-scribe-widget #editor div { margin: 0; padding: 0; margin-bottom: 2px; }
+        
+        #sermon-scribe-widget #editor img {
+            max-width: 100%; height: auto; border: 3px solid white;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2); margin: 10px 0; display: block;
+        }
+
+        /* --- STATUS BAR --- */
+        #sermon-scribe-widget #status-bar {
+            position: relative; /* Changed from fixed */
+            bottom: 0; left: 0; right: 0;
+            height: 24px;
+            background: var(--toolbar-border);
+            color: #999;
+            font-size: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 15px;
+            z-index: 200;
+            flex-shrink: 0;
+        }
+        
+        #sermon-scribe-widget #stats-display {
+            display: flex;
+            gap: 15px;
+            font-weight: 600;
+            color: var(--text-label);
+        }
+
+        /* --- MODALS (Scoped Absolute) --- */
+        #sermon-scribe-widget #overlay, 
+        #sermon-scribe-widget #loader-overlay, 
+        #sermon-scribe-widget #export-overlay {
+            position: absolute; /* Changed from fixed */
+            inset: 0; background: rgba(0,0,0,0.7);
+            z-index: 500; display: none; align-items: center; justify-content: center;
+        }
+        
+        #sermon-scribe-widget .modal {
+            background: var(--editor-bg); color: var(--editor-text);
+            padding: 20px; border-radius: 8px; width: 300px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5); text-align: center;
+        }
+        #sermon-scribe-widget .modal input { width: 90%; padding: 8px; margin: 10px 0; font-size: 16px; border: 1px solid #ccc;}
+        #sermon-scribe-widget .modal button { padding: 8px 16px; cursor: pointer; margin: 2px; }
+
+        #sermon-scribe-widget .loader {
+            border: 5px solid #f3f3f3; border-top: 5px solid var(--accent-color);
+            border-radius: 50%; width: 40px; height: 40px;
+            animation: spin 1s linear infinite; margin: 0 auto 15px auto;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* --- PRINT STYLES --- */
+        @media print {
+            body * { visibility: hidden; }
+            #sermon-scribe-widget, #sermon-scribe-widget * { visibility: visible; }
+            #sermon-scribe-widget { 
+                position: absolute; left: 0; top: 0; width: 100%; height: auto; 
+                background: white; overflow: visible; border: none;
+            }
+            #sermon-scribe-widget #toolbar, 
+            #sermon-scribe-widget #status-bar, 
+            #sermon-scribe-widget #sidebar { display: none !important; }
+            
+            #sermon-scribe-widget #main-container, 
+            #sermon-scribe-widget #workspace { 
+                display: block; overflow: visible !important; height: auto; 
+                padding: 0; margin: 0; background: white;
+            }
+            
+            #sermon-scribe-widget #editor { 
+                width: 100% !important; max-width: 8.5in; margin: 0 auto;
+                padding: 1in; box-shadow: none; background: white !important; 
+                color: black; overflow: visible !important; height: auto !important; 
+                min-height: 0 !important; background-image: none !important; 
+                border-radius: 0; /* No radius on print */
+            }
+            #sermon-scribe-widget .page-spacer { display: none; }
+        }
+    </style>
+
+    <div id="toolbar">
+        <div id="toolbar-left">
+            <div class="tool-group">
+                <div class="tool-label">Theme</div>
+                <div class="swatch-container">
+                    <div class="theme-swatch" id="swatch-brown" style="background:#3e2222;" onmousedown="event.preventDefault()" onclick="widget_changeTheme('brown')" title="Dark Brown"></div>
+                    <div class="theme-swatch" id="swatch-gray" style="background:#34495e;" onmousedown="event.preventDefault()" onclick="widget_changeTheme('gray')" title="Gray Slate"></div>
+                    <div class="theme-swatch" id="swatch-dark" style="background:#111;" onmousedown="event.preventDefault()" onclick="widget_changeTheme('dark')" title="Dark Mode"></div>
+                    <div class="theme-swatch" id="swatch-green" style="background:#436650;" onmousedown="event.preventDefault()" onclick="widget_changeTheme('green')" title="Sage Green"></div>
+                </div>
+            </div>
+
+            <div class="tool-group">
+                <span class="tool-label">Style</span>
+                <div class="tool-row">
+                    <button id="btn-bold" class="tool-btn icon-bold" onmousedown="event.preventDefault()" onclick="widget_execCmd('bold')" title="Bold">B</button>
+                    <button id="btn-italic" class="tool-btn icon-italic" onmousedown="event.preventDefault()" onclick="widget_execCmd('italic')" title="Italic">I</button>
+                    <button id="btn-underline" class="tool-btn" onmousedown="event.preventDefault()" onclick="widget_execCmd('underline')" title="Underline" style="text-decoration: underline;">U</button>
+                </div>
+            </div>
+
+            <div class="tool-group">
+                <span class="tool-label">Align</span>
+                <div class="tool-row">
+                    <button id="btn-left" class="tool-btn" onmousedown="event.preventDefault()" onclick="widget_execCmd('justifyLeft')" title="Align Left">
+                        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M3 6h18M3 12h12M3 18h18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+                    </button>
+                    <button id="btn-center" class="tool-btn" onmousedown="event.preventDefault()" onclick="widget_execCmd('justifyCenter')" title="Center">
+                        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M3 6h18M6 12h12M3 18h18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+                    </button>
+                    <button id="btn-right" class="tool-btn" onmousedown="event.preventDefault()" onclick="widget_execCmd('justifyRight')" title="Align Right">
+                        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M3 6h18M9 12h12M3 18h18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+                    </button>
+                    <button id="btn-justify" class="tool-btn" onmousedown="event.preventDefault()" onclick="widget_execCmd('justifyFull')" title="Justify">
+                        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="tool-group">
+                <span class="tool-label">Highlight</span>
+                <div class="highlight-palette">
+                    <div class="hl-swatch" data-color="#ffff00" style="background:#ffff00; color:black;" onmousedown="event.preventDefault()" onclick="widget_applySmartHighlight('#ffff00')" title="Yellow">A</div>
+                    <div class="hl-swatch" data-color="#8b0000" style="background:#8b0000; color:white;" onmousedown="event.preventDefault()" onclick="widget_applySmartHighlight('#8b0000')" title="Maroon">A</div>
+                    <div class="hl-swatch" data-color="#000080" style="background:#000080; color:white;" onmousedown="event.preventDefault()" onclick="widget_applySmartHighlight('#000080')" title="Navy">A</div>
+                    <div class="hl-swatch hl-none" data-color="transparent" onmousedown="event.preventDefault()" onclick="widget_removeHighlight()" title="No Color"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tool-group" style="border:none;">
+            <div class="tool-label">File</div>
+            <div class="tool-row">
+                <button class="tool-btn" onmousedown="event.preventDefault()" onclick="widget_promptNewDoc()" title="New Sermon">
+                    <svg class="icon-svg" viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zM6 20V4h7v5h5v11H6z" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+                </button>
+                <button class="tool-btn" onmousedown="event.preventDefault()" onclick="widget_toggleSidebar()" title="Notebook">
+                    <svg class="icon-svg" viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z" fill="currentColor"/></svg>
+                </button>
+                
+                <button class="tool-btn" onclick="document.getElementById('file-import').click()" title="Import File (Txt, JSON)">
+                    <svg class="icon-svg" viewBox="0 0 24 24"><path d="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 12H4V8h16v10z" fill="currentColor"/></svg>
+                </button>
+                <input type="file" id="file-import" style="display:none;" accept=".txt, .json" onchange="widget_handleFileSelect(event)">
+
+                <button class="tool-btn" onclick="widget_showExportOptions()" title="Export & Backup">
+                    <svg class="icon-svg" viewBox="0 0 24 24"><path d="M17 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z" fill="currentColor"/></svg>
+                </button>
+
+                <button class="tool-btn" onmousedown="event.preventDefault()" onclick="widget_toggleFullscreen()" title="Fullscreen">
+                    <svg class="icon-svg" viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z" fill="currentColor"/></svg>
+                </button>
+                <button class="tool-btn" onmousedown="event.preventDefault()" onclick="window.print()" title="Print">
+                    <svg class="icon-svg" viewBox="0 0 24 24"><path d="M19 8h-1V3H6v5H5c-1.66 0-3 1.34-3 3v6h3v4h12v-4h3v-6c0-1.66-1.34-3-3-3zM8 5h8v3H8V5zm8 12v4H8v-4h8zm2-2v-2H6v2H4v-4c0-.55.45-1 1-1h14c.55 0 1 .45 1 1v4h-2z" fill="currentColor"/></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="main-container">
+        <div id="workspace" onclick="widget_handleWorkspaceClick(event)" onscroll="widget_updateStats()">
+            <div id="editor" contenteditable="true" spellcheck="true" lang="en"></div>
+        </div>
+
+        <div id="sidebar" class="collapsed">
+            <div class="sidebar-header">
+                <div class="sidebar-title-row">
+                    Saved Sermons
+                    <span style="cursor:pointer;" onclick="widget_toggleSidebar()">✕</span>
+                </div>
+                <div class="search-container">
+                    <input type="text" id="sidebar-search" class="search-input" placeholder="Search titles..." oninput="widget_handleSearch(this.value)">
+                </div>
+            </div>
+            <div id="doc-list"></div>
+        </div>
+    </div>
+
+    <div id="status-bar">
+        <span id="save-status">Initializing...</span>
+        
+        <div id="stats-display">
+            <span id="page-count">Page 1 of 1</span>
+            <span>|</span>
+            <span id="word-count">0 Words</span>
+        </div>
+
+        <span>Sermon Scribe v12.1</span>
+    </div>
+
+    <div id="overlay">
+        <div class="modal">
+            <h3 id="modal-title">Name this Sermon</h3>
+            <p>Give your current sermon a title to save it.</p>
+            <input type="text" id="doc-title-input" placeholder="Sermon Title">
+            <br>
+            <button onclick="widget_confirmNewDoc()">Save & Create New</button>
+            <button onclick="widget_closeModal()">Cancel</button>
+        </div>
+    </div>
+
+    <div id="export-overlay">
+        <div class="modal">
+            <h3>Export Options</h3>
+            <p>Choose a format to download:</p>
+            <div style="display:flex; flex-direction:column; gap:10px; margin-top:15px;">
+                <button onclick="widget_exportData('doc')" style="display:flex; align-items:center; justify-content:center; gap:10px;">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+                    Current Sermon (.txt)
+                </button>
+                <button onclick="widget_exportData('backup')" style="display:flex; align-items:center; justify-content:center; gap:10px;">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M19 12v7H5v-7H3v7c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-7h-2zm-6 .67l2.59-2.58L17 11.5l-5 5-5-5 1.41-1.41L11 12.67V3h2v9.67z"/></svg>
+                    Full Database Backup (.json)
+                </button>
+                <button onclick="widget_closeExportModal()" style="background:transparent; border:1px solid currentColor; opacity:0.7;">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="loader-overlay">
+        <div class="modal" style="color:white; background:rgba(0,0,0,0.8);">
+            <div class="loader"></div>
+            <p id="loader-text">Processing...</p>
+        </div>
+    </div>
+
+    <script>
+        const widgetContainer = document.getElementById('sermon-scribe-widget');
+        const editor = widgetContainer.querySelector('#editor');
+        const statusEl = widgetContainer.querySelector('#save-status');
+        const sidebar = widgetContainer.querySelector('#sidebar');
+        const docList = widgetContainer.querySelector('#doc-list');
+        const overlay = widgetContainer.querySelector('#overlay');
+        const exportOverlay = widgetContainer.querySelector('#export-overlay');
+        const loaderOverlay = widgetContainer.querySelector('#loader-overlay');
+        const loaderText = widgetContainer.querySelector('#loader-text');
+        const titleInput = widgetContainer.querySelector('#doc-title-input');
+        const pageCountEl = widgetContainer.querySelector('#page-count');
+        const wordCountEl = widgetContainer.querySelector('#word-count');
+        const workspace = widgetContainer.querySelector('#workspace');
+
+        const DB_NAME = 'SermonScribeDB_v3';
+        const DB_VERSION = 1;
+        const STORE_NAME = 'sermons';
+        
+        let db;
+        let activeDocId = null; 
+        let draggedItem = null;
+        let currentSearchTerm = "";
+        let currentPages = 1;
+        
+        // OPTIMIZATION FLAGS
+        let isPasting = false;
+        let layoutTimeout;
+        let saveTimeout;
+
+        const PAGE_HEIGHT_PX = 1056; 
+        const MARGIN_SIZE = 96;
+
+        function widget_initDB() {
+            const request = indexedDB.open(DB_NAME, DB_VERSION);
+            request.onupgradeneeded = (event) => {
+                db = event.target.result;
+                if (!db.objectStoreNames.contains(STORE_NAME)) {
+                    db.createObjectStore(STORE_NAME, { keyPath: 'id' });
+                }
+            };
+            request.onsuccess = (event) => {
+                db = event.target.result;
+                statusEl.innerText = "Ready";
+                widget_loadLastSession();
+            };
+            request.onerror = (event) => {
+                statusEl.innerText = "DB Error!";
+            };
+        }
+
+        function widget_loadLastSession() {
+            const lastId = localStorage.getItem('lastActiveDoc');
+            if (lastId) {
+                widget_loadDoc(parseInt(lastId));
+            } else {
+                widget_createNewDoc("Untitled Sermon", false);
+            }
+            widget_refreshSidebar();
+        }
+
+        function widget_createNewDoc(title, isUserAction = true) {
+            const newId = Date.now();
+            const newDoc = {
+                id: newId,
+                title: title,
+                content: `<p><b>Title:</b> ${title}</p><p><b>Text:</b> [Scripture]</p><br><p>Start writing here...</p>`,
+                updated: newId,
+                isPinned: false, 
+                order: 0          
+            };
+            
+            const tx = db.transaction([STORE_NAME], 'readwrite');
+            tx.objectStore(STORE_NAME).add(newDoc);
+            
+            tx.oncomplete = () => {
+                widget_loadDoc(newId);
+                widget_refreshSidebar();
+                if(isUserAction) widget_toggleSidebar(true);
+            };
+        }
+
+        function widget_loadDoc(id) {
+            const tx = db.transaction([STORE_NAME], 'readonly');
+            const store = tx.objectStore(STORE_NAME);
+            const req = store.get(id);
+            
+            req.onsuccess = (e) => {
+                const doc = e.target.result;
+                if (doc) {
+                    activeDocId = doc.id;
+                    // Directly set innerHTML to avoid execCommand overhead on load
+                    editor.innerHTML = doc.content;
+                    localStorage.setItem('lastActiveDoc', activeDocId);
+                    widget_updateToolbarState();
+                    widget_refreshSidebarUI();
+                    
+                    // Trigger one layout update after load
+                    setTimeout(() => {
+                        editor.style.height = 'auto'; 
+                        widget_updatePageLayout(false); 
+                    }, 50);
+                } else {
+                    widget_createNewDoc("Restored Sermon", false);
+                }
+            };
+        }
+
+        function widget_saveCurrentDoc() {
+            if (!db || !activeDocId) return;
+            const content = editor.innerHTML;
+            const tx = db.transaction([STORE_NAME], 'readwrite');
+            const store = tx.objectStore(STORE_NAME);
+            const getReq = store.get(activeDocId);
+            getReq.onsuccess = (e) => {
+                const data = e.target.result;
+                if (data) {
+                    data.content = content;
+                    data.updated = Date.now();
+                    store.put(data);
+                    statusEl.innerText = "Saved";
+                    statusEl.style.color = getComputedStyle(widgetContainer).getPropertyValue('--accent-color');
+                }
+            };
+        }
+
+        function widget_deleteDoc(id, e) {
+            if(e) e.stopPropagation();
+            if(confirm("Delete this sermon permanently?")) {
+                const tx = db.transaction([STORE_NAME], 'readwrite');
+                tx.objectStore(STORE_NAME).delete(id);
+                tx.oncomplete = () => {
+                    if (id === activeDocId) widget_loadLastSession(); 
+                    else widget_refreshSidebar();
+                };
+            }
+        }
+
+        function widget_togglePin(id, e) {
+            if(e) e.stopPropagation();
+            const tx = db.transaction([STORE_NAME], 'readwrite');
+            const store = tx.objectStore(STORE_NAME);
+            store.get(id).onsuccess = (ev) => {
+                const doc = ev.target.result;
+                doc.isPinned = !doc.isPinned;
+                store.put(doc).onsuccess = () => widget_refreshSidebar();
+            };
+        }
+
+        function widget_toggleSidebar(forceOpen = false) {
+            if (forceOpen) sidebar.classList.remove('collapsed');
+            else sidebar.classList.toggle('collapsed');
+        }
+
+        function widget_handleSearch(term) {
+            currentSearchTerm = term.toLowerCase();
+            widget_refreshSidebar();
+        }
+
+        function widget_refreshSidebar() {
+            const tx = db.transaction([STORE_NAME], 'readonly');
+            const store = tx.objectStore(STORE_NAME);
+            const req = store.getAll();
+            req.onsuccess = (e) => {
+                let docs = e.target.result;
+
+                if(currentSearchTerm) {
+                    docs = docs.filter(d => d.title.toLowerCase().includes(currentSearchTerm));
+                }
+
+                docs.sort((a,b) => {
+                    if (a.isPinned !== b.isPinned) return b.isPinned - a.isPinned;
+                    if (a.order !== undefined && b.order !== undefined && a.order !== b.order) return a.order - b.order;
+                    return b.updated - a.updated;
+                });
+
+                docList.innerHTML = '';
+                docs.forEach((doc, index) => {
+                    if(doc.order === undefined) { doc.order = index; widget_updateDocOrder(doc.id, index); }
+
+                    const div = document.createElement('div');
+                    div.className = `doc-item ${doc.id === activeDocId ? 'active' : ''} ${doc.isPinned ? 'is-pinned' : ''}`;
+                    div.draggable = true;
+                    div.dataset.id = doc.id;
+                    div.dataset.pinned = doc.isPinned;
+                    
+                    div.onclick = () => widget_loadDoc(doc.id);
+                    
+                    div.addEventListener('dragstart', widget_handleDragStart);
+                    div.addEventListener('dragover', widget_handleDragOver);
+                    div.addEventListener('drop', widget_handleDrop);
+                    div.addEventListener('dragend', widget_handleDragEnd);
+
+                    div.innerHTML = `
+                        <div class="doc-header">
+                            <span class="doc-title">${doc.title}</span>
+                        </div>
+                        <span class="doc-date">${new Date(doc.updated).toLocaleDateString()}</span>
+                        <div class="doc-actions">
+                            <button class="action-btn btn-pin ${doc.isPinned ? 'pinned' : ''}" onclick="widget_togglePin(${doc.id}, event)" title="Pin">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M16,12V4H17V2H7V4H8V12L6,14V16H11.2V22H12.8V16H18V14L16,12Z" /></svg>
+                            </button>
+                            <button class="action-btn btn-delete" onclick="widget_deleteDoc(${doc.id}, event)" title="Delete">✕</button>
+                        </div>
+                    `;
+                    docList.appendChild(div);
+                });
+            };
+        }
+
+        function widget_updateDocOrder(id, order) {
+            const tx = db.transaction([STORE_NAME], 'readwrite');
+            const store = tx.objectStore(STORE_NAME);
+            store.get(id).onsuccess = (e) => {
+                const d = e.target.result;
+                if(d) { d.order = order; store.put(d); }
+            };
+        }
+
+        function widget_refreshSidebarUI() {
+            docList.querySelectorAll('.doc-item').forEach(el => el.classList.remove('active'));
+            widget_refreshSidebar();
+        }
+
+        function widget_handleDragStart(e) {
+            draggedItem = this;
+            this.classList.add('dragging');
+            e.dataTransfer.effectAllowed = 'move';
+        }
+
+        function widget_handleDragOver(e) {
+            if (e.preventDefault) e.preventDefault();
+            const target = e.target.closest('.doc-item');
+            if(target && target !== draggedItem) {
+                if(target.dataset.pinned === draggedItem.dataset.pinned) {
+                    target.classList.add('drag-over');
+                }
+            }
+            return false;
+        }
+
+        function widget_handleDragEnd(e) {
+            this.classList.remove('dragging');
+            docList.querySelectorAll('.doc-item').forEach(item => item.classList.remove('drag-over'));
+        }
+
+        function widget_handleDrop(e) {
+            e.stopPropagation(); 
+            const target = e.target.closest('.doc-item');
+            
+            if (draggedItem !== target && target && target.dataset.pinned === draggedItem.dataset.pinned) {
+                const list = target.parentNode;
+                const items = Array.from(list.children);
+                const draggedIdx = items.indexOf(draggedItem);
+                const targetIdx = items.indexOf(target);
+
+                if (draggedIdx < targetIdx) {
+                    list.insertBefore(draggedItem, target.nextSibling);
+                } else {
+                    list.insertBefore(draggedItem, target);
+                }
+
+                const newOrder = Array.from(list.children);
+                const tx = db.transaction([STORE_NAME], 'readwrite');
+                const store = tx.objectStore(STORE_NAME);
+
+                newOrder.forEach((item, index) => {
+                    const id = parseInt(item.dataset.id);
+                    store.get(id).onsuccess = (ev) => {
+                        const doc = ev.target.result;
+                        if(doc) {
+                            doc.order = index;
+                            store.put(doc);
+                        }
+                    };
+                });
+            }
+            return false;
+        }
+
+        function widget_showExportOptions() {
+            exportOverlay.style.display = 'flex';
+        }
+
+        function widget_closeExportModal() {
+            exportOverlay.style.display = 'none';
+        }
+
+        function widget_exportData(type) {
+            if(type === 'doc') {
+                const text = editor.innerText;
+                const blob = new Blob([text], {type: "text/plain"});
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = `sermon_${Date.now()}.txt`;
+                a.click();
+            } else if(type === 'backup') {
+                const tx = db.transaction([STORE_NAME], 'readonly');
+                const store = tx.objectStore(STORE_NAME);
+                store.getAll().onsuccess = (e) => {
+                    const data = JSON.stringify(e.target.result);
+                    const blob = new Blob([data], {type: "application/json"});
+                    const a = document.createElement('a');
+                    a.href = URL.createObjectURL(blob);
+                    a.download = `sermon_scribe_backup_${Date.now()}.json`;
+                    a.click();
+                };
+            }
+            widget_closeExportModal();
+        }
+
+        function widget_handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            widget_showLoader(true, "Importing...");
+
+            const ext = file.name.split('.').pop().toLowerCase();
+
+            if (ext === 'json') {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    try {
+                        const data = JSON.parse(e.target.result);
+                        if(Array.isArray(data)) {
+                            const tx = db.transaction([STORE_NAME], 'readwrite');
+                            const store = tx.objectStore(STORE_NAME);
+                            data.forEach(item => store.put(item));
+                            tx.oncomplete = () => {
+                                widget_showLoader(false);
+                                alert("Backup Restored!");
+                                widget_loadLastSession();
+                            }
+                        }
+                    } catch(err) {
+                        widget_showLoader(false);
+                        alert("Invalid Backup File");
+                    }
+                };
+                reader.readAsText(file);
+            } else if (ext === 'txt') {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    widget_insertCleanText(e.target.result);
+                    widget_showLoader(false);
+                };
+                reader.readAsText(file);
+            } else {
+                widget_showLoader(false);
+                alert("Unsupported file type. Only JSON and TXT are allowed.");
+            }
+            
+            event.target.value = ''; 
+        }
+
+        function widget_insertCleanText(text) {
+            const html = text.split('\n').map(line => line.trim() ? `<p>${line}</p>` : '<br>').join('');
+            document.execCommand('insertHTML', false, html);
+            widget_saveCurrentDoc();
+        }
+
+        function widget_showLoader(show, msg = "Processing...") {
+            loaderOverlay.style.display = show ? 'flex' : 'none';
+            loaderText.innerText = msg;
+        }
+
+        function widget_promptNewDoc() {
+            widget_saveCurrentDoc();
+            overlay.style.display = 'flex';
+            titleInput.value = "";
+            titleInput.focus();
+        }
+
+        function widget_confirmNewDoc() {
+            const title = titleInput.value.trim() || "Untitled Sermon";
+            overlay.style.display = 'none';
+            widget_createNewDoc(title);
+        }
+
+        function widget_closeModal() { overlay.style.display = 'none'; }
+
+        // --- OPTIMIZED LAYOUT LOGIC ---
+        
+        function widget_updatePageLayout(allowShrink) {
+            // If we are currently pasting, do NOT calculate layout yet.
+            if(isPasting) return;
+
+            const scrollPos = workspace.scrollTop; 
+            
+            // This reads DOM properties, can be expensive
+            const actualNeededHeight = editor.scrollHeight;
+            
+            let requiredPages = Math.ceil(actualNeededHeight / PAGE_HEIGHT_PX);
+            if (requiredPages < 1) requiredPages = 1;
+            
+            // Only update DOM if height actually changes to reduce thrashing
+            if (editor.style.height !== (requiredPages * PAGE_HEIGHT_PX) + 'px') {
+                editor.style.height = (requiredPages * PAGE_HEIGHT_PX) + 'px';
+            }
+            
+            // Only adjust scroll if we added pages significantly
+            if(requiredPages > currentPages) {
+                 // workspace.scrollTop = scrollPos; // Usually better to let browser handle scroll on type
+            }
+            
+            currentPages = requiredPages;
+            widget_updateStats();
+        }
+
+        function widget_checkPageMargins(e) {
+            const sel = window.getSelection();
+            if (!sel.rangeCount) return;
+            
+            const range = sel.getRangeAt(0);
+            const rect = range.getBoundingClientRect();
+            const editorRect = editor.getBoundingClientRect();
+            
+            const relativeY = rect.bottom - editorRect.top;
+            
+            const positionOnPage = relativeY % PAGE_HEIGHT_PX;
+            
+            // Margin protection logic
+            if (positionOnPage > (PAGE_HEIGHT_PX - MARGIN_SIZE)) {
+                e.preventDefault(); 
+                
+                const spacerHtml = `<div class="page-spacer" contenteditable="false"></div><p><br></p>`;
+                document.execCommand('insertHTML', false, spacerHtml);
+                
+                // Immediate update needed for margin jump
+                widget_updatePageLayout(false);
+            }
+        }
+
+        function widget_updateStats() {
+            // Debounce stats too slightly
+            if(isPasting) return;
+
+            const text = editor.innerText || "";
+            // Quick word count approximation
+            const count = text.trim() === "" ? 0 : text.trim().split(/\s+/).length;
+            wordCountEl.innerText = count + " Words";
+
+            const workspacePaddingTop = 40;
+            const scrollPos = workspace.scrollTop + (workspace.clientHeight / 2);
+            
+            let currentPage = Math.ceil((scrollPos - workspacePaddingTop) / PAGE_HEIGHT_PX);
+            if (currentPage < 1) currentPage = 1;
+            if (currentPage > currentPages) currentPage = currentPages;
+
+            pageCountEl.innerText = `Page ${currentPage} of ${currentPages}`;
+        }
+
+        // --- OPTIMIZED EVENT LISTENERS ---
+
+        editor.addEventListener('keydown', (e) => {
+            if (['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Backspace','Delete'].includes(e.key)) return;
+            widget_checkPageMargins(e);
+        });
+
+        editor.addEventListener('input', () => {
+            if(isPasting) return; // IGNORE input events during paste
+
+            statusEl.innerText = "Typing...";
+            statusEl.style.color = "#999";
+            
+            // Save Debounce
+            clearTimeout(saveTimeout);
+            saveTimeout = setTimeout(widget_saveCurrentDoc, 1000); 
+            
+            widget_updateToolbarState();
+            
+            // Layout Debounce: Don't recalc height on every character immediately
+            clearTimeout(layoutTimeout);
+            layoutTimeout = setTimeout(() => {
+                widget_updatePageLayout(true);
+            }, 500); // Wait 500ms after typing stops to recalc pages
+        });
+
+        // --- SEAMLESS PASTE HANDLER ---
+        editor.addEventListener('paste', (e) => {
+            // If file (image), handle differently
+            if (e.clipboardData.files.length > 0) {
+                setTimeout(widget_saveCurrentDoc, 200);
+                return;
+            }
+
+            e.preventDefault(); // Stop default browser paste (which is messy)
+            
+            // 1. Lock layout calculations
+            isPasting = true;
+            widget_showLoader(true, "Pasting..."); // Optional visual feedback for massive text
+
+            // 2. Get Plain Text
+            const text = e.clipboardData.getData('text/plain');
+            
+            // 3. Insert it safely
+            // Using requestAnimationFrame to let UI breathe if needed, but execCommand is sync.
+            setTimeout(() => {
+                document.execCommand('insertText', false, text);
+                
+                // 4. Unlock and Recalculate ONCE
+                isPasting = false;
+                widget_showLoader(false);
+                
+                widget_updatePageLayout(true);
+                widget_saveCurrentDoc();
+                widget_updateStats();
+            }, 10);
+        });
+
+        editor.addEventListener('keyup', (e) => {
+            widget_updateToolbarState();
+            if (e.key === 'Backspace' || e.key === 'Delete') {
+                // For deletions, update layout faster
+                widget_updatePageLayout(true); 
+            }
+        });
+
+        editor.addEventListener('mouseup', widget_updateToolbarState);
+        editor.addEventListener('click', widget_updateToolbarState);
+        workspace.addEventListener('scroll', () => widget_updateStats()); 
+
+        function widget_changeTheme(themeName) {
+            widgetContainer.setAttribute('data-theme', themeName);
+            localStorage.setItem('sermonTheme', themeName);
+            widgetContainer.querySelectorAll('.theme-swatch').forEach(el => el.classList.remove('active'));
+            const active = widgetContainer.querySelector('#swatch-' + themeName);
+            if(active) active.classList.add('active');
+        }
+
+        function widget_applySmartHighlight(hexColor) {
+            document.execCommand('styleWithCSS', false, true);
+            document.execCommand('hiliteColor', false, hexColor);
+            const contrastColor = widget_getContrastYIQ(hexColor);
+            document.execCommand('foreColor', false, contrastColor);
+            editor.focus();
+            widget_updateToolbarState();
+        }
+
+        function widget_removeHighlight() {
+            document.execCommand('styleWithCSS', false, true);
+            document.execCommand('hiliteColor', false, 'transparent');
+            document.execCommand('removeFormat', false, null); 
+            editor.focus();
+            widget_updateToolbarState();
+        }
+
+        function widget_getContrastYIQ(hexcolor){
+            hexcolor = hexcolor.replace("#", "");
+            var r = parseInt(hexcolor.substr(0,2),16);
+            var g = parseInt(hexcolor.substr(2,2),16);
+            var b = parseInt(hexcolor.substr(4,2),16);
+            var yiq = ((r*299)+(g*587)+(b*114))/1000;
+            return (yiq >= 128) ? 'black' : 'white';
+        }
+
+        function widget_execCmd(command, value = null) {
+            document.execCommand(command, false, value);
+            editor.focus();
+            widget_updateToolbarState();
+        }
+        
+        function widget_toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                widgetContainer.requestFullscreen().catch(e => console.log(e));
+            } else {
+                if (document.exitFullscreen) document.exitFullscreen();
+            }
+        }
+
+        function widget_handleWorkspaceClick(e) {
+            if (e.target.id === 'workspace') {
+                editor.focus();
+                const range = document.createRange();
+                range.selectNodeContents(editor);
+                range.collapse(false); 
+                const sel = window.getSelection();
+                sel.removeAllRanges();
+                sel.addRange(range);
+            }
+        }
+
+        function widget_updateToolbarState() {
+            if (document.activeElement !== editor) return;
+
+            widget_toggleBtn('btn-bold', document.queryCommandState('bold'));
+            widget_toggleBtn('btn-italic', document.queryCommandState('italic'));
+            widget_toggleBtn('btn-underline', document.queryCommandState('underline'));
+
+            widget_toggleBtn('btn-left', document.queryCommandState('justifyLeft'));
+            widget_toggleBtn('btn-center', document.queryCommandState('justifyCenter'));
+            widget_toggleBtn('btn-right', document.queryCommandState('justifyRight'));
+            widget_toggleBtn('btn-justify', document.queryCommandState('justifyFull'));
+
+            const hilite = document.queryCommandValue('hiliteColor');
+            widgetContainer.querySelectorAll('.hl-swatch').forEach(el => el.classList.remove('active'));
+            if (!hilite || hilite === 'transparent' || hilite === 'rgba(0, 0, 0, 0)') {
+                widgetContainer.querySelector('.hl-none').classList.add('active');
+            } else {
+                const map = { 'rgb(255, 255, 0)': '#ffff00', 'rgb(0, 255, 255)': '#00ffff', 'rgb(139, 0, 0)': '#8b0000', 'rgb(0, 0, 128)': '#000080' };
+                const hex = map[hilite] || widget_rgbToHex(hilite); 
+                const activeSwatch = widgetContainer.querySelector(`.hl-swatch[data-color="${hex}"]`);
+                if(activeSwatch) activeSwatch.classList.add('active');
+            }
+        }
+
+        function widget_toggleBtn(id, isActive) {
+            const btn = widgetContainer.querySelector('#' + id);
+            if(btn) {
+                if(isActive) btn.classList.add('active');
+                else btn.classList.remove('active');
+            }
+        }
+
+        function widget_rgbToHex(rgb) {
+            if(!rgb || rgb.indexOf('rgb') === -1) return rgb;
+            const vals = rgb.match(/\d+/g);
+            if(!vals) return rgb;
+            return "#" + ((1 << 24) + (+vals[0] << 16) + (+vals[1] << 8) + +vals[2]).toString(16).slice(1);
+        }
+
+        // Initialize immediately
+        widget_initDB();
+        const savedTheme = localStorage.getItem('sermonTheme');
+        if (savedTheme) {
+            widget_changeTheme(savedTheme);
+        } else {
+            widget_changeTheme('brown');
+        }
+        
+        widgetContainer.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+                e.preventDefault();
+                widget_saveCurrentDoc();
+            }
+        });
+    </script>
+
+</div>
